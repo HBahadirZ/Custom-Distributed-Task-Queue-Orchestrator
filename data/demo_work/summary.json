@@ -1,0 +1,30 @@
+{
+  "row_count": 8,
+  "column_count": 4,
+  "columns": [
+    "region",
+    "revenue",
+    "units_sold",
+    "support_tickets"
+  ],
+  "aggregates": {
+    "revenue": {
+      "mean": 117100.0,
+      "min": 87500.0,
+      "max": 150200.0,
+      "sum": 936800.0
+    },
+    "units_sold": {
+      "mean": 415.625,
+      "min": 290.0,
+      "max": 530.0,
+      "sum": 3325.0
+    },
+    "support_tickets": {
+      "mean": 14.375,
+      "min": 8.0,
+      "max": 22.0,
+      "sum": 115.0
+    }
+  }
+}

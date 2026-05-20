@@ -1,0 +1,7 @@
+{
+  "task_id": "dead-beef-0000-0000-0000-000000000001",
+  "status": "FAILURE",
+  "task_path": "queue_engine.tasks.fail_on_purpose",
+  "error": "Intentional failure for demo",
+  "traceback": "Traceback (most recent call last):\n  ...\nRuntimeError: Intentional failure for demo"
+}

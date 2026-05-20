@@ -1,0 +1,42 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  orchestrator:
+    build: .
+    command: uvicorn orchestrator.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8080:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      QUEUE_KEY: task_queue
+      TASK_KEY_PREFIX: "task:"
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      DATA_ROOT: /workspace/data
+    volumes:
+      - ./data:/workspace/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: python -m queue_engine.master
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      QUEUE_KEY: task_queue
+      TASK_KEY_PREFIX: "task:"
+      WORKER_CONCURRENCY: "2"
+      BROKER_TIMEOUT_SECONDS: "5"
+    volumes:
+      - ./data:/workspace/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      orchestrator:
+        condition: service_started

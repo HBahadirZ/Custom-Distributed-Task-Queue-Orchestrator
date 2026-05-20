@@ -1,0 +1,33 @@
+{
+  "submit": {
+    "status_code": 202,
+    "body": {
+      "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "status": "PENDING"
+    }
+  },
+  "poll_started": {
+    "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "status": "STARTED",
+    "task_path": "queue_engine.tasks.resize_image"
+  },
+  "poll_success": {
+    "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "status": "SUCCESS",
+    "result": {
+      "input_path": "D:\\Projects\\Distributed Task Queue\\data\\samples\\photo.png",
+      "output_path": "D:\\Projects\\Distributed Task Queue\\data\\demo_work\\photo_resized.jpg",
+      "original_dimensions": [
+        1600,
+        900
+      ],
+      "output_dimensions": [
+        800,
+        450
+      ],
+      "original_bytes": 9332,
+      "output_bytes": 10230,
+      "bytes_saved": -898
+    }
+  }
+}
